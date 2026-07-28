@@ -770,8 +770,8 @@ embedded implementation cannot override the executable source:
 
 - scan every tracked and non-ignored text candidate, including `.env` basenames and common
   private-key, OpenAI, GitHub, npm, AWS, and Slack token signatures;
-- read every `package-lock.json` `node_modules/*` entry, reject missing or non-permissive license
-  metadata, and fail when the lock inventory is empty;
+- read every `package-lock.json` `node_modules/*` entry, reject missing or unapproved/incompatible
+  license metadata, and fail when the lock inventory is empty;
 - require every direct dependency and dev dependency in the lock and installed at the exact locked
   name and version;
 - compare the complete normalized root `LICENSE` text and `package.json` MIT metadata; and
