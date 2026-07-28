@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "app": "record-release-index",
+  "generated_at": "2026-07-28T01:43:33Z",
+  "classification": "local_open_source_experiment",
+  "environment": {
+    "platform": "macOS",
+    "node": "22.19.0",
+    "npm": "10.9.3",
+    "browser": "Playwright Chromium 1.62",
+    "data": "synthetic fixtures only"
+  },
+  "tests_passed": true,
+  "secret_scan_passed": true,
+  "license_check_passed": true,
+  "dependency_audit_passed": true,
+  "package_install_smoke_passed": true,
+  "format_passed": true,
+  "lint_passed": true,
+  "types_passed": true,
+  "build_passed": true,
+  "unit_tests": {
+    "status": "passed",
+    "count": 24
+  },
+  "local_workflow_proof": {
+    "status": "passed",
+    "fixture": "synthetic-public-records.zip",
+    "network_required": false,
+    "source_mutated": false
+  },
+  "browser_proof": {
+    "status": "passed",
+    "playwright": true,
+    "tests": 7,
+    "screenshots_inspected": true,
+    "independent_inspection": true,
+    "viewports": ["phone", "tablet", "desktop"],
+    "color_schemes": ["light", "dark"],
+    "error_recovery": true,
+    "accessibility": "axe_no_serious_or_critical_violations_in_chromium",
+    "external_processing_requests": 0
+  },
+  "interaction_budget": {
+    "required_actions": 1,
+    "path": "select or drop one ZIP; safe local processing auto-starts; results render in place",
+    "extra_required_actions": 0
+  },
+  "warning_triage": {
+    "suppressed": false,
+    "note": "Inherited NO_COLOR was unset to remove an unrelated Playwright environment warning."
+  },
+  "proof_boundaries": {
+    "hosted": "none",
+    "production": "none",
+    "provider": "none",
+    "payment": "none",
+    "demand": "none",
+    "official_approval_or_legal_eligibility": "none"
+  }
+}

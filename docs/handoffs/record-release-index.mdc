@@ -1,0 +1,210 @@
+---
+description: "Record Release Index implementation, validation, release, and continuation package"
+alwaysApply: false
+---
+
+# INVENTORY NEXT ITEMS
+
+No new product defect or missed integration was found in the final app inventory.
+
+- **Who:** Record Release Index browser app, owned by lane 19 in
+  `/Users/fortunevieyra/Documents/Github/ai-projects/factory-apps/lane-19/record-release-index`.
+- **What:** No unresolved app-local item was found. Publication, registry, and automation state are
+  intentionally external governance records rather than application features.
+- **How discovered:** Reviewed the complete source tree, 24 unit tests, seven Playwright workflows,
+  dependency and secret audits, all seven screenshots, product documents, release receipt, and the
+  minimum-interaction path.
+- **Where:** Core behavior is in `src/core/`; the browser surface is `src/app.ts` and
+  `src/styles.css`; validation is in `tests/`; release evidence is in `proof/`.
+- **When:** The scan covers initial selection/drop, processing, success, export, malformed recovery,
+  responsive layout, and automatic light/dark appearance.
+- **Detailed description:** The app has no back-end, auth, account, provider, deployment, database,
+  or stateful integration to reconcile. Selected bytes remain local and every result is derived
+  during the current browser session.
+- **Acceptance criteria:**
+  - All documented release commands pass on supported Node.
+  - The source ZIP is not uploaded or mutated.
+  - Every ZIP file entry remains visible and exact duplicate labels require byte equality.
+  - Results appear without a separate result-opening action.
+- **Definition of done:** Clean `main`, committed validation receipt, public GitHub `main` equal to
+  local `HEAD`, immutable completed-app registry record, and lane state `complete` with an empty
+  queue. Exact publication identity is recorded externally because a commit cannot embed its own
+  final SHA.
+- **Reason why no issue exists:** The product deliberately has one bounded local transformation and
+  no service integration; audited source, browser behavior, and docs agree on that boundary.
+- **Priority:** None; do not invent backlog to fill a quota.
+- **Why this priority:** There is no evidence-backed defect to rank.
+- **How to prevent regressions:** Keep adversarial archive tests, byte-comparison tests, export
+  hardening, external-request assertions, accessibility checks, and responsive screenshots.
+- **How to ensure proper testing:** Use Vitest for core transformations and Playwright for browser
+  E2E. Cypress E2E is prohibited.
+- **Policies used to audit:** minimum-interaction gate, local proof boundaries, secret-safe command
+  discipline, global React testing policy where applicable, publication gate, and completion
+  documentation rule.
+- **Other considerations:**
+  - Do not call the inventory a completeness, redaction, legal, approval, or eligibility decision.
+  - Do not add hosted processing, telemetry, accounts, credentials, or settings without a new
+    evidence and privacy review.
+  - Do not infer demand, payment, revenue, usage, or buyer proof from GitHub publication.
+
+## 1. Project Identity & Strategic Context
+
+**Confidence: High - recently verified in this session.**
+
+Record Release Index turns one public-records production ZIP into a local exact file inventory,
+byte-verified duplicate groups, a unique-review count, and optional CSV/JSON manifests. Success
+means one select/drop action safely auto-starts processing, results appear in place, every file
+remains visible, and no official or legal conclusion is implied. The app is a Vite and vanilla
+TypeScript browser project with `fflate`, Web Crypto, Vitest, Playwright, axe, and Biome. It is a
+local open-source experiment with fixed archive limits and no paid credential or network service.
+
+## 2. Current System State & Architecture Map
+
+**Confidence: High - recently verified in this session.**
+
+Implemented and verified:
+
+- `src/core/archive.ts` validates bounded single-disk non-Zip64 ZIP structure, stored/deflate
+  content, ranges, headers, CRC-32, expansion limits, paths, and content-bearing directory markers.
+- `src/core/manifest.ts` uses hash and length only as candidate keys, then compares actual bytes.
+- `src/core/exports.ts` emits explicitly ordered JSON and fully quoted formula-hardened CSV; JSON
+  includes the manifest generation time.
+- `src/app.ts` and `src/styles.css` provide select/drop, automatic processing, immediate results,
+  optional direct downloads, friendly recovery, responsive layout, and automatic appearance.
+- `tests/unit/` contains 24 passing tests; `tests/e2e/` contains seven passing browser tests.
+
+There is no server, database, auth, hosted runtime, provider, payment, or live integration.
+
+Flow: ZIP selection/drop -> pre-read size check -> bounded archive scan -> exact manifest
+transformation -> in-place summary and inventory -> optional ordered export.
+
+## 3. Critical Decisions & Reasoning History
+
+**Confidence: High - recently verified in this session.**
+
+- The corrected minimum-interaction contract governs the product. Selection/drop is the one
+  required action; auto-start is safe because the transformation is local, read-only, and
+  reversible. CloudConvert is a simplicity benchmark, not a required layout.
+- SHA-256 is not treated as proof of equality. Byte-for-byte comparison closes the collision gap.
+- Locked or unsupported entries are not silently omitted and do not receive invented content facts.
+- Office extensions are compatible with ZIP magic without claiming Office-container validation.
+- ZIP content is decompressed only into bounded memory and never extracted to disk.
+- A source document cannot truthfully embed its own final commit SHA, so exact Git identity belongs
+  in the external publisher receipt, lane state, completed registry record, and global handoff.
+
+## 4. Recent Work & Iteration Log (High Priority)
+
+**Confidence: High - recently verified in this session.**
+
+The run qualified Record Release Index from 14 lane candidates using 10 public pain/workaround
+items across independently operated sources. It reserved immutable claim
+`20260727T173626-0700-lane19-record-release-index`, implemented the bounded local transformation,
+added exports and UI, and repaired two visual proof findings: horizontally clipped phone inventory
+rows and a dark-mode screenshot captured during theme transition. Independent source review also
+led to CP437 decoding, content-bearing directory-marker handling, control/bidi observations, and
+zero-declared deflate-smuggling rejection.
+
+## 5. Testing, Validation & Quality Framework
+
+**Confidence: High - recently verified in this session.**
+
+Supported validation uses Node 22.19.0 and npm 10.9.3:
+
+```bash
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run format:check
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run lint
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run typecheck
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run test:unit
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run build
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run test:e2e
+/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py -- /usr/local/bin/node /usr/local/lib/node_modules/npm/bin/npm-cli.js run audit
+```
+
+The release receipt is `proof/release/validation-receipt.json`. Browser proof in `proof/browser/`
+covers phone/tablet/desktop, light/dark, success, and recovery and was inspected at actual pixels.
+
+## 6. Debugging History & Failure Modes
+
+**Confidence: High - recently verified in this session.**
+
+- Port 4173 was already legitimately owned by another lane app; this repo moved to 4199 without
+  terminating the unrelated process.
+- The first phone table clipped horizontally; the small-screen inventory became stacked cards.
+- Immediate dark-mode capture recorded a transition; tests now wait 200 ms after media emulation.
+- Node 23.6.0 from Homebrew was outside the supported release target; validation uses
+  `/usr/local/bin/node` 22.19.0.
+- Malformed ranges, Zip64, multi-disk archives, oversized/overlapping data, CRC mismatches,
+  unsupported methods, locked entries, risky paths, hash collisions, and formula-like CSV values
+  have explicit failure or observation coverage.
+
+## 7. Established Processes & Effective Patterns
+
+**Confidence: High - recently verified in this session.**
+
+Before a stage, read the lane state and stop if it is terminal or closeout-only. Preserve the
+immutable claim and fixed deadline. Run all terminal commands through
+`/Users/fortunevieyra/.codex/bin/codex-secret-safe-exec.py`; use `--argv-b64` for shell-sensitive
+arguments. For product work, add focused tests, run the full local gate, inspect every screenshot,
+then produce a committed receipt. Publish only through the scoped GitHub helper and verify API,
+remote branch, and local HEAD independently. Keep local, GitHub, hosted, production, provider,
+payment, and demand proof separate.
+
+## 8. Risks, Technical Debt & Strict Preservation Rules
+
+**Confidence: High - recently verified in this session.**
+
+Remaining limitations are intentional: no Zip64, multi-disk, encrypted-content reading,
+unsupported compression reading, Office-internal validation, malware detection, redaction review,
+semantic responsiveness review, authenticity check, or legal decision. **Do not touch** the fixed
+25 MiB compressed, 24 MiB per-file, 48 MiB aggregate, 2,000-entry, or 200:1 ratio boundaries without
+new browser-memory and adversarial proof. Do not weaken byte comparison, omit unreadable entries,
+render filenames as HTML, extract to disk, add external processing, or claim official approval or
+legal eligibility.
+
+## 9. Key Artifacts & References
+
+**Confidence: High - recently verified in this session.**
+
+- App: `/Users/fortunevieyra/Documents/Github/ai-projects/factory-apps/lane-19/record-release-index`
+- Claim:
+  `/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/registry/claims/20260727T173626-0700-lane19-record-release-index.md`
+- Qualification:
+  `/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/runs/2026-07-27-lane-19-cycle-02-record-release-index.md`
+- State:
+  `/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/state/lane-19.json`
+- Queue:
+  `/Users/fortunevieyra/Documents/Github/ai-projects/docs/1000-apps-100-days/state/lane-19-record-release-index-next-steps.json`
+- Receipt: `proof/release/validation-receipt.json`
+- Screenshots: `proof/browser/`
+- Exact final SHA and publication API readback:
+  `/Users/fortunevieyra/Documents/Github/beladed.com/docs/handoffs/2026-07-27-codex-record-release-index.handoff.mdc`
+
+## 10. Next Steps & Prioritized Backlog
+
+**Confidence: High - recently verified in this session.**
+
+Next run mode: CONTINUATION_REQUIRED
+
+No evidence-backed product backlog remains. Complete the scoped GitHub publication, registry,
+lane-state, learning, memory, TOML, and global-handoff gates. Only after `complete-app` returns
+`status=complete` should this line become `INVENTORY_REFRESH_REQUIRED`. Do not add features merely
+to consume time.
+
+## 11. Continuation & Working Style Instructions
+
+**Confidence: High - recently verified in this session.**
+
+Start from state and immutable artifacts, not a prompt summary. Re-run cheap drift-prone checks.
+Treat file names and archive metadata as hostile. Separate observations from conclusions and
+public GitHub proof from hosted or commercial proof. Use the fewest necessary interactions, but
+preserve any genuinely required safety confirmation for future irreversible work. Make no claim
+about records completeness, legal sufficiency, official approval, or eligibility.
+
+## 12. Confidence & Freshness Assessment
+
+**Confidence: High - recently verified in this session.**
+
+Sections 1-11 are high confidence because source, tests, screenshots, docs, and release artifacts
+were inspected in this run. GitHub identity is intentionally external and must be read from the
+publisher receipt, completed record, lane state, or global handoff. Hosted, production, provider,
+payment, and demand proof remain absent rather than low-confidence assumptions.
