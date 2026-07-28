@@ -183,12 +183,12 @@ legal eligibility.
 
 **Confidence: High - recently verified in this session.**
 
-Next run mode: CONTINUATION_REQUIRED
+Next run mode: INVENTORY_REFRESH_REQUIRED
 
-No evidence-backed product backlog remains. Complete the scoped GitHub publication, registry,
-lane-state, learning, memory, TOML, and global-handoff gates. Only after `complete-app` returns
-`status=complete` should this line become `INVENTORY_REFRESH_REQUIRED`. Do not add features merely
-to consume time.
+No evidence-backed product backlog remains. On the next scheduled lane run, first run the guard,
+hydrate lane state, and confirm this app's immutable completed record and public remote identity
+still agree. Only then begin a fresh global uniqueness inventory. Do not add features merely to
+consume time.
 
 ## 11. Continuation & Working Style Instructions
 
